@@ -1,0 +1,47 @@
+# Example Cameriere workflow.
+#
+# Run from this directory with:  cameriere run --config-file cameriere.yaml
+version: 1
+
+variables:
+  project_name: my-app
+  port:
+    default: 8080
+    constraints:
+      type: number
+      min: 1
+      max: 65535
+  environment:
+    constraints:
+      allowed:
+        - dev
+        - test
+        - prod
+
+operations:
+  - name: Clone services
+    type: git-clone
+    concurrency: 4
+    auth:
+      token: ${GITHUB_TOKEN}
+    repositories:
+      - url: https://github.com/octocat/Hello-World.git
+        destination: ./hello-world
+
+  - name: Render templates
+    type: replace
+    directory: .
+    include:
+      - "**/*.md"
+      - "**/*.yaml"
+    exclude:
+      - ".git/**"
+    parallel: true
+
+  - name: Bootstrap
+    type: script
+    command: sh
+    args:
+      - -c
+      - 'echo "Bootstrapping ${project_name} in ${environment} on port ${port}"'
+    continue_on_error: false
