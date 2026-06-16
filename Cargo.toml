@@ -1,0 +1,42 @@
+[package]
+name = "cameriere"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Declarative project setup and execution workflows driven by a YAML file"
+license = "MIT"
+repository = "https://github.com/owner/cameriere"
+readme = "README.md"
+keywords = ["cli", "scaffolding", "workflow", "automation", "templating"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "cameriere"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "fs"] }
+git2 = "0.20"
+dotenvy = "0.15"
+inquire = "0.7"
+indicatif = "0.17"
+owo-colors = "4"
+globset = "0.4"
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+rayon = "1"
+walkdir = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 1
+panic = "abort"
